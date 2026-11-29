@@ -1,0 +1,83 @@
+/* ========== COLOR TOKENS (dark starry theme by default, blush theme for light mode) ========== */
+:root{
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg1:#14060f; --bg2:#3a0e27; --text:#fff4e6; --muted:#e9c9cf; --accent:#f4a6b8; --burgundy:#7a1535;
+  --gold:#e0bd78; --card:rgba(255,244,230,.08); --card-b:rgba(224,189,120,.35); --paper:#fff4e6; --ink:#5a1226;
+  --script:'Dancing Script','Segoe Script',cursive; --serif:'Cormorant Garamond',Georgia,serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg1:#fff0ee; --bg2:#f7c6d1; --text:#4a0f24; --muted:#7a3446; --accent:#b3224d; --gold:#b98a2e;
+    --card:rgba(255,255,255,.55); --card-b:rgba(185,138,46,.4); color-scheme:light;
+  }
+}
+:root[data-theme="dark"]{ --bg1:#14060f; --bg2:#3a0e27; --text:#fff4e6; }
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:var(--serif);font-size:1.2rem;color:var(--text);
+  background:linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg1));background-attachment:fixed;overflow-x:hidden}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 1.2rem;position:relative;z-index:2}
+h2{font-family:var(--script);font-size:clamp(2.2rem,7vw,3.4rem);color:var(--gold);margin:0 0 1.5rem;text-align:center;text-shadow:0 0 18px rgba(224,189,120,.4)}
+
+/* ========== BACKGROUND: stars + floating hearts (spawned by JS) ========== */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold);opacity:.7;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:.1;transform:scale(1.8)}}
+.heart{position:absolute;bottom:-40px;opacity:0;animation:rise linear infinite;filter:drop-shadow(0 0 6px rgba(244,166,184,.7))}
+@keyframes rise{10%{opacity:.7}100%{transform:translate(var(--dx),-115vh) rotate(40deg);opacity:0}}
+
+/* ========== REVEAL ON SCROLL ========== */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ========== HERO ========== */
+#hero{text-align:center}
+#typed{font-family:var(--script);font-size:clamp(2.4rem,9vw,5rem);margin:0;color:var(--text);text-shadow:0 0 25px rgba(244,166,184,.6);min-height:2.6em}
+#typed::after{content:'|';margin-left:4px;color:var(--gold);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scroll-hint{position:absolute;bottom:2.5rem;color:var(--gold);text-decoration:none;font-style:italic;letter-spacing:.08em;animation:glow 2.2s ease-in-out infinite}
+.scroll-hint span{display:block;font-size:1.8rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 16px var(--gold);opacity:.7}}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* ========== LETTER (glass + paper) ========== */
+.letter{max-width:640px;width:100%;padding:2.4rem 2rem;border-radius:18px;background:var(--paper);color:var(--ink);
+  box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 0 0 2px rgba(224,189,120,.6);transition:transform .4s}
+.letter:hover{transform:translateY(-6px) rotate(-.4deg)}
+.letter p{line-height:1.7;margin:0 0 1rem}
+.letter .sign{font-family:var(--script);font-size:1.9rem;text-align:right;margin:1.2rem 0 0;color:var(--burgundy)}
+
+/* ========== POLAROID GALLERY ========== */
+.gallery{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;max-width:1000px}
+.polaroid{width:min(260px,80vw);background:#fffaf2;padding:12px 12px 16px;border-radius:4px;color:#5a1226;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);transform:rotate(var(--r));transition:transform .4s,box-shadow .4s;cursor:pointer}
+.polaroid:hover{transform:rotate(0) scale(1.07) translateY(-8px);box-shadow:0 24px 50px rgba(224,189,120,.35);z-index:3}
+.polaroid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px}
+.polaroid figcaption{font-family:var(--script);font-size:1.45rem;text-align:center;margin-top:.7rem}
+
+/* ========== FINAL QUESTION ========== */
+.final{max-width:560px;width:100%;text-align:center;padding:2.6rem 1.6rem;border-radius:22px;background:var(--card);
+  border:1px solid var(--card-b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 50px rgba(224,189,120,.2)}
+.final h3{font-family:var(--script);font-size:clamp(1.9rem,6vw,2.8rem);margin:0 0 2rem;font-weight:700}
+.btns{display:flex;gap:1.2rem;justify-content:center;align-items:center;flex-wrap:wrap;min-height:70px}
+button{font-family:var(--serif);font-size:1.15rem;font-weight:600;border:0;border-radius:999px;padding:.9rem 1.8rem;cursor:pointer;transition:transform .25s,box-shadow .25s}
+#yes{background:linear-gradient(135deg,#d6336c,var(--burgundy));color:#fff;box-shadow:0 0 22px rgba(214,51,108,.6);transform:scale(var(--s,1))}
+#yes:hover{box-shadow:0 0 38px rgba(244,166,184,.9)}
+#no{background:var(--paper);color:var(--ink);z-index:60;transition:left .25s ease,top .25s ease}
+#final-msg{display:none;font-family:var(--script);font-size:clamp(1.8rem,6vw,2.6rem);color:var(--accent);line-height:1.4}
+#final-msg.show{display:block;animation:pop 1s ease}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+
+/* ========== MUSIC PLAYER ========== */
+#player{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:100;display:flex;align-items:center;gap:.7rem;
+  padding:.5rem 1rem .5rem .5rem;border-radius:999px;background:var(--card);border:1px solid var(--card-b);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.vinyl{width:46px;height:46px;border-radius:50%;flex:none;background:radial-gradient(circle,var(--gold) 0 14%,#111 15% 30%,#2a2a2a 31% 34%,#111 35% 60%,#2a2a2a 61% 63%,#111 64%);
+  animation:spin 3s linear infinite;animation-play-state:paused}
+#player.playing .vinyl{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+#player .title{font-size:.9rem;max-width:110px;line-height:1.1;color:var(--text)}
+#pp{padding:.4rem .8rem;font-size:1.1rem;background:var(--gold);color:#3a0e27}
+footer{text-align:center;padding:2rem;color:var(--muted);position:relative;z-index:2;font-style:italic}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
